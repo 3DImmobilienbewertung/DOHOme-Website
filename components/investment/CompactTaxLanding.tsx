@@ -4,14 +4,25 @@ import Link from "next/link";
 import { Reveal } from "@/components/animation/Reveal";
 import { Button } from "@/components/ui/Button";
 import { unitsAvailable } from "@/lib/content/rotkamp";
+import { computeProjection, rotkampCalcDefaults } from "@/lib/content/beispielrechnung";
+
+// Referenzzahlen kommen aus demselben Rechenmodell wie der Rechner auf der
+// Projektseite – so können beide Seiten nicht auseinanderlaufen.
+const projection = computeProjection(rotkampCalcDefaults);
+const year1 = projection.years[0];
+const eur = (n: number) => `${Math.round(n).toLocaleString("de-DE")} €`;
+const equityEffect = `${(
+  ((year1.steuerEffekt + year1.tilgung) / projection.eigenkapitalGesamt) *
+  100
+).toLocaleString("de-DE", { maximumFractionDigits: 1 })} %`;
 
 const reference = [
-  ["319.191 €", "Kaufpreis inkl. Stellplatz"],
-  ["54.262 €", "Eigenkapital inkl. Nebenkosten"],
-  ["15.540 €", "degressive AfA · Jahr 1"],
-  ["7.546 €", "Steuerentlastung · Jahr 1"],
-  ["4.309 €", "Tilgung · Jahr 1"],
-  ["21,8 %", "Eigenkapitaleffekt · Jahr 1"],
+  [eur(rotkampCalcDefaults.kaufpreis), "Kaufpreis inkl. Carport"],
+  [eur(projection.eigenkapitalGesamt), "Eigenkapital inkl. Nebenkosten"],
+  [eur(year1.afa), "degressive AfA · Jahr 1"],
+  [eur(year1.steuerEffekt), "Steuerentlastung · Jahr 1"],
+  [eur(year1.tilgung), "Tilgung · Jahr 1"],
+  [equityEffect, "Eigenkapitaleffekt · Jahr 1"],
 ] as const;
 
 const wealthLevers = [
@@ -108,12 +119,12 @@ export function CompactTaxLanding() {
       <section className="border-t border-beige-100/10 bg-beige-100 text-ink">
         <div className="mx-auto max-w-container px-6 py-14 md:py-20">
           <Reveal>
-            <p className="eyebrow text-green-700">Echte Referenz · Wohnung 3 im Rotkamp 1</p>
+            <p className="eyebrow text-green-700">Echte Referenz · Wohnung 6 im Rotkamp 1</p>
             <h2 className="mt-3 max-w-3xl text-display-lg">
               Was bis zu 22 % Eigenkapitaleffekt konkret bedeutet.
             </h2>
             <p className="mt-4 max-w-2xl text-sm text-ink/65">
-              62,59 m² · 90 % Kaufpreisfinanzierung · erstes volles Vermietungsjahr.
+              {rotkampCalcDefaults.wohnflaeche.toLocaleString("de-DE")} m² · 90 % Kaufpreisfinanzierung · erstes volles Vermietungsjahr.
             </p>
           </Reveal>
           <dl className="mt-9 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-green-900/15 md:grid-cols-3">
@@ -126,9 +137,10 @@ export function CompactTaxLanding() {
           </dl>
           <div className="mt-7 grid gap-4 rounded-2xl bg-green-900 p-6 text-beige-100 md:grid-cols-[1fr_auto] md:items-center md:p-8">
             <div>
-              <p className="font-display text-2xl">7.546 € Steuerentlastung + 4.309 € Tilgung</p>
+              <p className="font-display text-2xl">{eur(year1.steuerEffekt)} Steuerentlastung + {eur(year1.tilgung)} Tilgung</p>
               <p className="mt-2 text-sm text-beige-100/65">
-                entsprechen 21,8 % des eingesetzten Eigenkapitals von 54.262 €.
+                entsprechen {equityEffect} des eingesetzten Eigenkapitals von{" "}
+                {eur(projection.eigenkapitalGesamt)}.
               </p>
             </div>
             <Button href="/steuern-sparen/erstgespraech">Für mich berechnen</Button>

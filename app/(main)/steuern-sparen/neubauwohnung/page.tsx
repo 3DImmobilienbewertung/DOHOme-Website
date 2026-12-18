@@ -26,7 +26,7 @@ export default function NeubauwohnungPage() {
           <h1 className="mt-3 text-display-xl">Nicht versprechen. Vollständig rechnen.</h1>
           <p className="mt-6 text-lead text-beige-100/75">
             Eine hochwertige Neubauwohnung reduziert den technischen Startaufwand
-            und nutzt bei WE 3 die degressive 5-%-Gebäude-AfA. Entscheidend ist
+            und nutzt bei WE 6 die degressive 5-%-Gebäude-AfA. Entscheidend ist
             aber die Gesamtrechnung aus Objekt, Miete, Finanzierung, Kosten und
             persönlicher Steuerwirkung.
           </p>

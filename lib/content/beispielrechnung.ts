@@ -212,17 +212,17 @@ export function computeProjection(input: CalcInput): CalcResult {
 }
 
 /**
- * Vollständige Kalkulation für WE 3 aus dem Exposé, Stand 24. August 2026.
- * Kaufpreis enthält den Außenstellplatz; die Miete setzt sich aus 14 €/m² für
- * die Wohnung und 40 € Stellplatzmiete zusammen.
+ * Kalkulation für WE 6 aus dem Exposé, Stand 24. August 2026.
+ * Kaufpreis: 369.000 € Wohnung + 19.500 € Carport; die Miete setzt sich aus
+ * 14 €/m² für die Wohnung und 60 € Carportmiete zusammen.
  */
 export const rotkampCalcDefaults: CalcInput = {
-  kaufpreis: 319191,
-  wohnflaeche: 62.59,
+  kaufpreis: 388500,
+  wohnflaeche: 77.67,
   kaltmieteProM2: 14,
-  stellplatzmieteMonat: 40,
+  stellplatzmieteMonat: 60,
   mietsteigerung: 0.02,
-  eigenkapitalKaufpreis: 31919.1,
+  eigenkapitalKaufpreis: 38850,
   zins: 0.042,
   tilgung: 0.015,
   kaufnebenkostenPct: 0.07,
