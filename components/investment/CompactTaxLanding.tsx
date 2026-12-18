@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Reveal } from "@/components/animation/Reveal";
 import { Button } from "@/components/ui/Button";
+import { unitsAvailable } from "@/lib/content/rotkamp";
 
 const reference = [
   ["319.191 €", "Kaufpreis inkl. Stellplatz"],
@@ -32,7 +33,7 @@ const wealthLevers = [
 ] as const;
 
 const projectFacts = [
-  ["6", "Wohnungen verfügbar"],
+  [String(unitsAvailable), "Wohnungen verfügbar"],
   ["EH 55", "energetischer Standard"],
   ["100 %", "seniorengerechte Wohnungen"],
   ["Direkt", "vom planenden Bauträger"],
@@ -73,7 +74,7 @@ export function CompactTaxLanding() {
             {[
               ["bis zu 22 %", "Eigenkapitaleffekt · Jahr 1"],
               ["5 %", "degressive Gebäude-AfA"],
-              ["6", "Wohnungen aktuell verfügbar"],
+              [String(unitsAvailable), "Wohnungen aktuell verfügbar"],
             ].map(([value, label]) => (
               <div key={label} className="bg-green-950/80 p-4 md:p-5">
                 <p className="nums text-2xl text-accent-500 md:text-4xl">{value}</p>

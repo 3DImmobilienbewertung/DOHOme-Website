@@ -24,13 +24,13 @@ export const rotkamp = {
   location: "Ecke Schaumburger Straße",
 
   /**
-   * Vom Kunden freigegebene Verkaufszahlen (Stand August 2026).
-   * Alle 16 verkauften Wohnungen werden derzeit bezogen – Käufer und Mieter
+   * Vom Kunden freigegebene Verkaufszahlen (Stand Dezember 2026).
+   * Alle 20 verkauften Wohnungen werden derzeit bezogen – Käufer und Mieter
    * ziehen ein. Bewusst KEINE Zahl „bereits bewohnt“: Der Einzug läuft.
    */
   units: {
     total: 22,
-    sold: 16,
+    sold: 20,
   },
 
   /** Belegte Kennzahlen aus dem Wohnungsspiegel. */
@@ -149,8 +149,8 @@ export const parkingTotal =
 // ------------------------------------------------------------ Wohnungsspiegel
 //
 // Vollständige Aufstellung aus dem Wohnungsspiegel. `status` gibt die
-// Verfügbarkeit an (Stand August 2026, vom Kunden bestätigt): frei sind WE 3,
-// 4, 5, 6, 14 und 21 – alle übrigen verkauft. Sobald sich der Stand ändert, hier
+// Verfügbarkeit an (Stand Dezember 2026, vom Kunden bestätigt): frei sind WE 6
+// und WE 21 – alle übrigen verkauft. Sobald sich der Stand ändert, hier
 // pflegen; Tabelle, Zähler und Verkaufsstand ziehen automatisch nach.
 // Preise bleiben bewusst offen und werden im Gespräch besprochen.
 
@@ -158,9 +158,9 @@ export const units: Unit[] = [
   // Erdgeschoss – mit Privatgarten
   { id: "WE 1", house: "A", floor: "EG", rooms: 2.5, areaSqm: 68.16, outdoor: "Garten 37,50 m²", accessible: true, status: "verkauft" },
   { id: "WE 2", house: "A", floor: "EG", rooms: 2.5, areaSqm: 57.87, outdoor: "Garten 56,50 m²", status: "verkauft" },
-  { id: "WE 3", house: "A", floor: "EG", rooms: 2, areaSqm: 62.59, outdoor: "Garten 28,10 m²", status: "verfuegbar" },
-  { id: "WE 4", house: "B", floor: "EG", rooms: 2.5, areaSqm: 64.39, outdoor: "Garten 38,20 m²", status: "verfuegbar" },
-  { id: "WE 5", house: "B", floor: "EG", rooms: 2.5, areaSqm: 64.39, outdoor: "Garten 37,75 m²", status: "verfuegbar" },
+  { id: "WE 3", house: "A", floor: "EG", rooms: 2, areaSqm: 62.59, outdoor: "Garten 28,10 m²", status: "verkauft" },
+  { id: "WE 4", house: "B", floor: "EG", rooms: 2.5, areaSqm: 64.39, outdoor: "Garten 38,20 m²", status: "verkauft" },
+  { id: "WE 5", house: "B", floor: "EG", rooms: 2.5, areaSqm: 64.39, outdoor: "Garten 37,75 m²", status: "verkauft" },
   { id: "WE 6", house: "C", floor: "EG", rooms: 2.5, areaSqm: 77.67, outdoor: "Garten 142,10 m²", accessible: true, status: "verfuegbar" },
   { id: "WE 7", house: "C", floor: "EG", rooms: 2.5, areaSqm: 56.81, outdoor: "Garten 70,35 m²", status: "verkauft" },
   { id: "WE 8", house: "C", floor: "EG", rooms: 2.5, areaSqm: 68.85, outdoor: "Garten 97,35 m²", status: "verkauft" },
@@ -170,7 +170,7 @@ export const units: Unit[] = [
   { id: "WE 11", house: "A", floor: "1.OG", rooms: 2, areaSqm: 63.1, outdoor: "Balkon", status: "verkauft" },
   { id: "WE 12", house: "B", floor: "1.OG", rooms: 2.5, areaSqm: 64.9, outdoor: "Balkon", status: "verkauft" },
   { id: "WE 13", house: "B", floor: "1.OG", rooms: 2.5, areaSqm: 64.9, outdoor: "Balkon", status: "verkauft" },
-  { id: "WE 14", house: "C", floor: "1.OG", rooms: 2.5, areaSqm: 77.67, outdoor: "Balkon", accessible: true, status: "verfuegbar" },
+  { id: "WE 14", house: "C", floor: "1.OG", rooms: 2.5, areaSqm: 77.67, outdoor: "Balkon", accessible: true, status: "verkauft" },
   { id: "WE 15", house: "C", floor: "1.OG", rooms: 2.5, areaSqm: 56.81, outdoor: "Balkon", status: "verkauft" },
   { id: "WE 16", house: "C", floor: "1.OG", rooms: 2.5, areaSqm: 69.37, outdoor: "Balkon", status: "verkauft" },
   // Dachgeschoss – größere Grundrisse

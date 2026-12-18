@@ -231,7 +231,7 @@ export const portfolio: PortfolioProject[] = [
     calc: {
       defaults: rotkampCalcDefaults,
       unitNote:
-        "Berechnet wird die verfügbare WE 3: 62,59 m², Erdgeschoss mit Terrasse, Garten und Außenstellplatz.",
+        "Als Beispiel dient die bereits verkaufte WE 3: 62,59 m², Erdgeschoss mit Terrasse, Garten und Außenstellplatz.",
     },
     location: {
       copy: locationCopy,

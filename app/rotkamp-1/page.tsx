@@ -19,7 +19,7 @@ import {
   neighbourhood,
   locationCopy,
   unitsAvailable,
-  availableSummary,
+  availableUnits,
   soldPercent,
 } from "@/lib/content/rotkamp";
 import { site } from "@/lib/content/site";
@@ -273,14 +273,16 @@ export default function RotkampLanding() {
                   {rotkamp.units.sold} der {rotkamp.units.total} Wohnungen sind
                   bereits verkauft. Frei sind noch{" "}
                   <span className="text-beige-100">
-                    {availableSummary.count} Einheiten
+                    {unitsAvailable} Einheiten
                   </span>{" "}
-                  – oben hervorgehoben. {availableSummary.groundFloor} davon
-                  liegen im Erdgeschoss mit eigenem Privatgarten,{" "}
-                  {availableSummary.accessible} sind behindertengerecht
-                  ausgeführt. Gerade die Wohnungen, die sich für ebenerdiges,
-                  seniorengerechtes Wohnen eignen, gehören damit zu den letzten
-                  verfügbaren. Preise besprechen wir persönlich.
+                  – oben hervorgehoben:{" "}
+                  {availableUnits
+                    .map(
+                      (u) =>
+                        `${u.id} (${u.floor}, ${u.areaSqm.toLocaleString("de-DE")} m², ${u.outdoor}${u.accessible ? ", behindertengerecht" : ""})`,
+                    )
+                    .join(" und ")}
+                  . Preise besprechen wir persönlich.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-4">
                   <CallButton label="Anrufen" />
